@@ -17,7 +17,7 @@ Built on the principle: **you cannot improve what you cannot measure — and for
 |---|---|
 | **Problem** | Standard observability tools measure service latency and error rates. They don't capture what an AI agent actually *did*: which tools it called, in what order, how many tokens it consumed, and whether its decisions were correct. Without execution-level tracing, debugging a wrong agent answer means re-running it manually. |
 | **Solution** | A unified agent span that records every model call, tool invocation, and eval measurement within one execution. Aggregate across runs to see success rate, p95 latency, cost per run, and avg eval score. |
-| **Impact** | Complete visibility into agent behavior — not just "did it succeed?" but "what did it do?" Built on a production AI agent serving a large customer base, handling a steady stream of real-world incidents every week. |
+| **Impact** | Complete visibility into agent behavior — not just "did it succeed?" but "what did it do?" |
 
 ---
 
@@ -148,7 +148,6 @@ pytest tests/ -v
 
 | Repo | What It Is |
 |------|-----------|
-| **[agentic-ops](https://github.com/TushGoel/agentic-ops)** | Full production system design — the agent this observes in production |
 | **[production-mcp-server](https://github.com/TushGoel/production-mcp-server)** | MCP governance — every tool call logged before execution |
 | **[agent-eval-framework](https://github.com/TushGoel/agent-eval-framework)** | Eval scores attached to each agent run via EvalSpan |
 | **[llm-orchestration](https://github.com/TushGoel/llm-orchestration)** | LLM gateway — per-provider latency tracked by ModelSpan |
