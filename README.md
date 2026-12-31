@@ -154,12 +154,19 @@ pytest tests/ -v
 
 ## Part of the Agentic Infrastructure Stack
 
-| Repo | What It Is |
+| Repo | What it is |
 |------|-----------|
-| **[production-mcp-server](https://github.com/TushGoel/production-mcp-server)** | MCP governance — every tool call logged before execution |
-| **[agent-eval-framework](https://github.com/TushGoel/agent-eval-framework)** | Evaluation library; its scores can be recorded on a run via `record_eval` (no built-in integration) |
-| **[llm-orchestration](https://github.com/TushGoel/llm-orchestration)** | LLM gateway; its per-call tokens and latency can be recorded via `record_model_call` (no built-in integration) |
-| **[agent-observability](https://github.com/TushGoel/agent-observability)** | ← You are here: unified execution tracing |
+| **[production-mcp-server](https://github.com/TushGoel/production-mcp-server)** | Identity, Cedar policy, single-use approvals and a hash-chained audit log around MCP tool calls (Python) |
+| **[agent-eval-framework](https://github.com/TushGoel/agent-eval-framework)** | Agent evaluation: accuracy, baseline regression checks, CI gate (Python) |
+| **[agent-observability](https://github.com/TushGoel/agent-observability)** | ← You are here: Per-run record of model calls, tool calls, eval scores and estimated cost (Python) |
+| **[agent-sop-framework](https://github.com/TushGoel/agent-sop-framework)** | Define and run Standard Operating Procedures for AI agents (Python) |
+| **[llm-orchestration](https://github.com/TushGoel/llm-orchestration)** | LLM gateway: failover and round-robin routing, similarity cache, RAG injection (Python) |
+| **[rag-patterns](https://github.com/TushGoel/rag-patterns)** | Retrieval: multimodal ingestion, chunking, hybrid search, role-filtered retrieval, evaluation (Python) |
+| **[iam-policy-scanner](https://github.com/TushGoel/iam-policy-scanner)** | Scanner that flags over-permissive IAM policies, with SARIF output (Go) |
+| **[platform-observability](https://github.com/TushGoel/platform-observability)** | SLO and error-budget tracking, burn-rate alerts, tracing and metrics (Python) |
+| **[kafka-patterns](https://github.com/TushGoel/kafka-patterns)** | Kafka producer and consumer patterns and LLM inference telemetry, with simulated clients (Python, Go) |
+| **[terraform-patterns](https://github.com/TushGoel/terraform-patterns)** | Terraform modules, remote state with locking, CI/CD gates with production approval |
+| **[workflow-orchestration-patterns](https://github.com/TushGoel/workflow-orchestration-patterns)** | CDK stack (Step Functions, SQS, Lambda, DynamoDB) and Python resilience primitives (TypeScript, Python) |
 
 ---
 
