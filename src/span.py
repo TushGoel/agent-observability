@@ -149,7 +149,7 @@ class AgentSpan:
 
     def summary(self) -> str:
         status = f"[{self.status.value.upper()}]"
-        eval_str = f" eval={self.eval_pass_rate:.0%}" if self.eval_spans else ""
+        eval_str = f" | eval={self.eval_pass_rate:.0%}" if self.eval_spans else ""
         return (
             f"{status} {self.agent_name}/{self.run_id} | "
             f"latency={self.total_latency_ms:.0f}ms | "

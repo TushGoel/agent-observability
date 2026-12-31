@@ -65,13 +65,13 @@ def test_aggregate_stats():
 
 
 def test_summary_output():
-    tracer = AgentTracer("oncall-agent")
+    tracer = AgentTracer("support-agent")
     with tracer.start_run("triage incident") as run:
         run.record_model_call("bedrock", "claude-3-5-sonnet", 800, 300, 1200)
         run.record_tool_call("get_logs", {}, None, 200)
         run.record_eval("accuracy", score=0.95, threshold=0.9)
     summary = tracer.last_run.summary()
-    assert "oncall-agent" in summary
+    assert "support-agent" in summary
     assert "model_calls=1" in summary
     assert "tool_calls=1" in summary
 
@@ -94,3 +94,10 @@ def test_p95_latency():
             time.sleep(0.001 * (i + 1))
     stats = tracer.aggregate()
     assert stats.p95_latency_ms > 0
+
+
+def test_summary_separates_eval_field():
+    tracer = AgentTracer("test-agent")
+    with tracer.start_run("classify") as run:
+        run.record_eval("accuracy", score=0.95, threshold=0.9)
+    assert tracer.last_run.summary().endswith(" | eval=100%")

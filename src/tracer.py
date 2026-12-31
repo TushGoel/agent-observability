@@ -4,11 +4,11 @@ AgentTracer — trace complete AI agent execution runs.
 Records every model call, tool invocation, and eval measurement
 within a single agent execution and stores them as a unified trace.
 
-In production, export traces to Honeycomb, Datadog, or any
-OTLP-compatible backend. The exporter module handles that translation.
+Runs are kept in memory. No exporter is included; mapping a run to
+OpenTelemetry would need wall-clock times and trace/span IDs.
 
 Usage:
-    tracer = AgentTracer(agent_name="oncall-triage-agent")
+    tracer = AgentTracer(agent_name="support-agent")
 
     with tracer.start_run(input="deployment d-abc failed") as run:
         # Record each model call
@@ -27,8 +27,8 @@ Usage:
         run.record_eval(metric_name="classification_accuracy", score=0.95, threshold=0.9)
 
     print(tracer.last_run.summary())
-    # [OK] oncall-triage-agent/a1b2c3d4 | latency=1820ms | model_calls=2 |
-    #       tool_calls=3 | tokens=1,170 | cost=$0.0035 | eval=95%
+    # [OK] support-agent/<run_id> | latency=0ms | model_calls=1 |
+    #       tool_calls=1 | tokens=1,170 | cost=$0.0035 | eval=100%
 """
 
 from __future__ import annotations
